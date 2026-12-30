@@ -2,6 +2,8 @@
 
 Make an app or website secure fast: one skill, one prompt, one page.
 
+Live site: [harden-kit-x7nq22.freebuff.site](https://harden-kit-x7nq22.freebuff.site)
+
 Built from the security audit and fixes in the Ultra VPN project (server, dashboard, Cloudflare edge worker, installer, browser extension and Android shell). These are the reusable fixes, not the third-party repositories the project links to.
 
 ## Use it
@@ -19,7 +21,13 @@ Built from the security audit and fixes in the Ultra VPN project (server, dashbo
 
 ## Website
 
-Open `site/public/index.html` locally, or host `site/public/` on any static host. For Freebuff Sites, deploy with `site/sites.manifest.json`.
+Open `site/public/index.html` locally, or host `site/public/` on any static host. The live copy runs on Freebuff Sites from `site/sites.manifest.json`. Every page works offline once loaded.
+
+## License
+
+`SKILL.md` and `PROMPT.md` are MIT licensed. See [LICENSE](LICENSE).
+
+The website (`site/`), the logo and brand files (`brand/`), and the Harden Kit name are not covered by the MIT license. All rights reserved.
 
 ## Scope and limits
 
