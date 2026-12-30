@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harden Kit: security hardening for web apps</title>
+<meta name="description" content="A checklist and a prompt for AI coding agents, built from a real security audit. Paste it with your repo to fix common security bugs and add a test for each fix.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' fill='%23EDB51C'/%3E%3Cpath transform='translate(35.8 35.8) scale(.72)' fill='%23191712' fill-rule='evenodd' d='M128 24L218.1 76L218.1 180L128 232L37.86 180L37.9 76ZM84 74H116V112H140V74H172V182H140V144H116V182H84Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="#top" aria-label="Harden Kit, back to top">
+    <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true">
+      <path fill="currentColor" fill-rule="evenodd" d="M128 24 L218.1 76 L218.1 180 L128 232 L37.9 180 L37.9 76 Z M84 74 H116 V112 H140 V74 H172 V182 H140 V144 H116 V182 H84 Z"/>
+    </svg>
+    <span>Harden Kit</span>
+  </a>
+  <nav class="masthead-links" aria-label="Project links">
+    <span>v1.0</span>
+    <a href="https://github.com/punchmanvideos-boop/harden-kit">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Harden your app before launch.</h1>
+    <p class="intro">A checklist and a prompt for AI coding agents, built from a real security audit. Paste it with your repo. The agent fixes common security bugs with small changes and adds one test for each fix.</p>
+    <div class="actions">
+      <button class="btn solid" id="copy-prompt" type="button">Copy prompt</button>
+      <button class="btn" id="copy-skill" type="button">Copy skill</button>
+      <span class="file-links">
+        <a id="dl-skill" download="SKILL.md" href="#">Download SKILL.md</a>
+        <a id="dl-prompt" download="PROMPT.md" href="#">Download PROMPT.md</a>
+      </span>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="use" aria-label="How to use it">
+    <ol>
+      <li>
+        <h3>Copy the prompt</h3>
+        <p>Paste it into your agent in the repo you want to harden.</p>
+      </li>
+      <li>
+        <h3>Install the skill</h3>
+        <p>Save SKILL.md as a skill named secure-my-app. If your agent has no skills, keep the file next to the prompt.</p>
+      </li>
+      <li>
+        <h3>Review the diff</h3>
+        <p>Each fix comes with a small test. Read the list of things the agent could not check.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" aria-label="What it fixes">
+    <div class="fixes-head">
+      <h2>What it fixes</h2>
+      <p>Eight groups, in the order the agent works through them. The full rules are in SKILL.md.</p>
+    </div>
+    <div class="fixlist">
+      <div class="fix">
+        <h3>Admin auth</h3>
+        <p>Deny by default. Admin keys are 16 characters or more. A missing key fails closed. Secret compare runs in constant time.</p>
+      </div>
+      <div class="fix">
+        <h3>Rate limits</h3>
+        <p>Per-client and global caps on login, pairing, token and admin routes. A 429 comes with Retry-After. Old buckets get dropped.</p>
+      </div>
+      <div class="fix">
+        <h3>Secrets</h3>
+        <p>No keys in generated configs or bundles. Secret files are created with umask 077 and mode 600, and chmod again on upgrade.</p>
+      </div>
+      <div class="fix">
+        <h3>TLS and headers</h3>
+        <p>Certificates are verified, with no insecure flags. CSP, nosniff, frame-ancestors and HSTS are set.</p>
+      </div>
+      <div class="fix">
+        <h3>Input and output</h3>
+        <p>Validation at every boundary. Output escaped by context. textContent, not innerHTML. No shell or eval.</p>
+      </div>
+      <div class="fix">
+        <h3>Requests</h3>
+        <p>Same-origin and CSRF checks on writes. CORS allowlists. SSRF blocked to loopback and metadata ranges.</p>
+      </div>
+      <div class="fix">
+        <h3>Supply chain</h3>
+        <p>CI actions pinned to full SHAs. Downloads checked by SHA-256. Lockfile kept. No secrets in logs.</p>
+      </div>
+      <div class="fix">
+        <h3>Proof</h3>
+        <p>One small regression test per fix. Typecheck and focused tests. An honest list of what was not checked.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Prompt and skill text">
+    <div class="tabs" role="tablist" aria-label="File preview">
+      <button role="tab" id="tab-prompt" aria-selected="true" aria-controls="view" data-tab="prompt" type="button">PROMPT.md</button>
+      <button role="tab" id="tab-skill" aria-selected="false" aria-controls="view" data-tab="skill" type="button">SKILL.md</button>
+    </div>
+    <pre id="view" tabindex="0"></pre>
+    <p class="hint">This preview matches PROMPT.md and SKILL.md in the repo. The buttons above copy the same text.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built from the security audit of Ultra VPN. <a href="https://github.com/punchmanvideos-boop/harden-kit">Source on GitHub</a>.</p>
+  <p>No trackers. No dependencies. Works offline.</p>
+</footer>
+
+<script src="content-prompt.js"></script>
+<script src="content-skill.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
