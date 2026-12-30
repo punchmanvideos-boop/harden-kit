@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Keystone H concept</title>
+  <g fill="#111111">
+    <rect x="52" y="52" width="40" height="152"/>
+    <rect x="164" y="52" width="40" height="152"/>
+    <path d="M80 104 H176 L152 152 H104 Z"/>
+  </g>
+</svg>
